@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I handle your files — Kennedy Kong, Office Automation</title>
+<meta name="description" content="A one-page data-handling commitment: no real data needed, tools that run on your computer, real files encrypted, kept out of AI tools and deleted within 30 days.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet">
+<style>
+:root, [data-theme="day"] {
+  --paper:#FBF9F4; --card:#FFFFFF; --ink:#1B2433; --text:#2B2F38; --muted:#5D6472;
+  --hair:#DDD8CC; --accent:#8A2E24;
+}
+[data-theme="night"] {
+  --paper:#12161F; --card:#181D28; --ink:#ECE8DD; --text:#D8D4CA; --muted:#A3A9B5;
+  --hair:#2E3544; --accent:#E8957B;
+}
+body{margin:0;background:var(--paper);color:var(--text)}
+a{color:var(--accent)}a:hover{color:var(--ink)}
+.serif{font-family:'Newsreader','Charter','Georgia',serif}
+.mono{font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+.wrap{max-width:860px;margin:0 auto;padding:48px 28px 40px;box-sizing:border-box;font-size:18px;line-height:1.65}
+.kicker{margin:0 0 6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{margin:0 0 10px;font-weight:500;font-size:clamp(32px,4.4vw,48px);line-height:1.1;letter-spacing:-.01em;color:var(--ink)}
+h1 em{font-weight:400;color:var(--accent)}
+.rule{border-top:3px solid var(--ink);border-bottom:3px double var(--ink);padding:9px 0;margin:18px 0 26px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px}
+.items{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:18px 36px}
+.items li{border-top:1px solid var(--ink);padding-top:10px}
+.items .n{display:block;font-size:12px;letter-spacing:.12em;color:var(--accent)}
+.items strong{display:block;font-weight:600;font-size:20px;color:var(--ink);margin:2px 0 4px}
+.items ul{margin:6px 0 0;padding-left:20px;list-style:disc}
+.items ul li{border:0;padding:0;margin:0 0 2px}
+.wide{grid-column:1/-1}
+.side{margin:30px 0 0;padding:16px 20px;border:1px solid var(--hair);background:var(--card)}
+.side h2{margin:0 0 6px;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.side ul{margin:0;padding-left:20px}
+.note{margin:22px 0 0;font-size:13px;line-height:1.7;color:var(--muted)}
+.foot{border-top:1px solid var(--hair);margin-top:26px;padding-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.foot a{color:var(--muted)}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff}
+  .wrap{padding:0;font-size:11pt;line-height:1.45;max-width:none}
+  .noprint{display:none !important}
+  .items{gap:8px 24px}
+  .items strong{font-size:12.5pt}
+  h1{font-size:24pt}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap serif">
+
+<p class="mono noprint" style="margin:0 0 28px;font-size:12px;letter-spacing:.12em;text-transform:uppercase"><a href="./" style="text-decoration:none">← Kennedy Kong — Office Automation</a></p>
+
+<p class="mono kicker">Data-handling commitment</p>
+<h1>How I handle <em>your files</em></h1>
+<p style="margin:0;max-width:680px">Spreadsheets and PDFs often hold your customers' names, bank details and pay records. This is what I promise about them.</p>
+<div class="mono rule"><span>Kennedy Chun Yin Kong · Office Automation</span><span>Version 1 · 7 December 2026</span></div>
+
+<ol class="items">
+<li><span class="mono n">1</span><strong>You don't have to send real data.</strong>Send the column layout and 20–30 rows with names and account numbers replaced, or just the column headings. I build and test on made-up data with the same structure.</li>
+<li><span class="mono n">2</span><strong>The finished tool runs on your computer.</strong>You get an Excel workbook or a small script. There is no cloud service in between, and I keep no access to your systems or files.</li>
+<li class="wide"><span class="mono n">3</span><strong>If real files are needed, I handle them like this.</strong>
+<ul>
+<li>I ask only for the files and columns the job needs.</li>
+<li>You send them through Upwork, or through a link from your own OneDrive or Google Drive that expires.</li>
+<li>They are stored only in an encrypted folder on my computer, never in personal cloud storage.</li>
+<li>They are never entered into AI tools and never passed to anyone else.</li>
+<li>I delete them within 30 days of your sign-off and confirm in writing, unless you ask me in writing to keep them for agreed upkeep.</li>
+</ul></li>
+<li><span class="mono n">4</span><strong>AI helps write the code, not read your data.</strong>I use AI tools to help write and check code, and I say so up front. They only ever see made-up sample data. I design, test and check every deliverable myself.</li>
+<li><span class="mono n">5</span><strong>Confidentiality in writing.</strong>On Upwork, the platform's standard confidentiality terms cover every contract. I will also sign your own confidentiality agreement or data-processing terms.</li>
+<li><span class="mono n">6</span><strong>No reuse.</strong>Your data never appears in my portfolio or demos. A case description is published only with your written permission, and anonymised.</li>
+<li><span class="mono n">7</span><strong>If something goes wrong, you hear first.</strong>If your files are ever exposed, for example through a lost laptop, I tell you within 24 hours of finding out, so you can meet any duty you have to notify others.</li>
+<li class="wide"><span class="mono n">8</span><strong>No passwords.</strong>I never ask for passwords to your systems. If access is truly needed, create a limited, temporary account and remove it when the work is done.</li>
+</ol>
+
+<div class="side">
+<h2 class="mono">On your side, worth checking</h2>
+<ul>
+<li>Before sending, remove columns the job doesn't need, such as full account numbers, government ID numbers and dates of birth.</li>
+<li>Keep confidential details out of public job posts.</li>
+<li>You remain responsible for your customers' information. In a regulated field such as health or finance, check your own rules and tell me any terms I must follow.</li>
+<li>When the project closes, ask me for the written deletion confirmation.</li>
+</ul>
+</div>
+
+<p class="note">These commitments are designed to help you meet the duty that privacy laws place on businesses that share personal information with a service provider. They are not legal advice.</p>
+
+<div class="mono foot"><span>© 2026 Kennedy Chun Yin Kong</span><span class="noprint">Questions: <a href="mailto:kongincanada2@gmail.com">kongincanada2@gmail.com</a> · <a href="data-handling-commitment.pdf">PDF version</a></span></div>
+
+</div>
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('kk-theme');
+    if (t === 'day' || t === 'night') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
