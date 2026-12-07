@@ -1,0 +1,16 @@
+{
+  "_comment": "One entry per branch. Change patterns/date formats here; no code edits needed.",
+  "stores": [
+    {"store": "Richmond",  "pattern": "Richmond_*.xlsx",        "date_format": "excel"},
+    {"store": "Burnaby",   "pattern": "burnaby_export_*.csv",   "date_format": "%d/%m/%Y"},
+    {"store": "Kitsilano", "pattern": "Kits Sales *.xlsx",      "date_format": "%b %d, %Y"}
+  ],
+  "column_synonyms": {
+    "date":        ["date", "txn date", "日期"],
+    "sku":         ["sku", "item code", "貨品編號"],
+    "description": ["description", "item", "貨品名稱"],
+    "qty":         ["qty", "quantity", "數量"],
+    "unit_price":  ["unit price"],
+    "amount":      ["amount", "total (cad)", "金額"]
+  }
+}

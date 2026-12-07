@@ -1,0 +1,9 @@
+{
+  "_comment": "How each customer's name appears on the bank statement. Add new spellings here.",
+  "Harbourview Cafe":      ["HARBOURVIEW CAFE", "HARBOURVIEW"],
+  "Northbank Florist":     ["NORTHBANK FLORIST", "NORTHBANK"],
+  "Granite Street Gifts":  ["GRANITE ST GIFTS", "GRANITE STREET"],
+  "Lonsdale Hill Bakery":  ["LONSDALE HILL BAKERY", "LONSDALE HILL"],
+  "Willowmere Dental":     ["WILLOWMERE DENTAL", "WILLOWMERE"],
+  "Seabright Yoga Studio": ["SEABRIGHT YOGA", "SEABRIGHT"]
+}
