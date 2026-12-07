@@ -2,10 +2,10 @@
 retailer ("Cedar Lane Home Goods"). Nothing here is real client data.
 
 Each branch exports differently, on purpose:
-  Richmond  - .xlsx, English headers, real Excel dates, has a Unit Price column
-  Burnaby   - .csv, two preamble lines, DD/MM/YYYY dates, "$1,234.50" text amounts,
+  Riverside - .xlsx, English headers, real Excel dates, has a Unit Price column
+  Eastside  - .csv, two preamble lines, DD/MM/YYYY dates, "$1,234.50" text amounts,
               and each month's export overlaps the previous month by a few rows
-  Kitsilano - .xlsx, Chinese headers under a title row, "Jul 3, 2026" text dates,
+  Hillcrest - .xlsx, Chinese headers under a title row, "Jul 3, 2026" text dates,
               blank spacer rows, a few rows with no item code
 """
 import calendar
@@ -56,7 +56,7 @@ def sales(year, month, n):
     return rows
 
 
-def richmond(year, month, rows):
+def riverside(year, month, rows):
     wb = openpyxl.Workbook()
     ws = wb.active
     ws.title = "Sales"
@@ -70,14 +70,14 @@ def richmond(year, month, rows):
             qty, amount = -1, -r["price"]           # a refund
         ws.append([dt.datetime.combine(r["date"], dt.time()), r["sku"], r["desc"],
                    qty, r["price"], amount])
-    wb.save(IN / f"Richmond_{year}-{month:02d}.xlsx")
+    wb.save(IN / f"Riverside_{year}-{month:02d}.xlsx")
 
 
-def burnaby(year, month, rows, overlap):
-    path = IN / f"burnaby_export_{MONTH_NAMES[month]}{year}.csv"
+def eastside(year, month, rows, overlap):
+    path = IN / f"eastside_export_{MONTH_NAMES[month]}{year}.csv"
     with path.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["Burnaby Branch - POS export"])
+        w.writerow(["Eastside Branch - POS export"])
         w.writerow([f"Generated {year}-{month:02d}-28 23:59"])
         w.writerow(["Txn Date", "Item Code", "Item", "Quantity", "Total (CAD)"])
         out = overlap + rows
@@ -90,11 +90,11 @@ def burnaby(year, month, rows, overlap):
                 w.writerow([r["date"].strftime("%d/%m/%Y"), r["sku"], r["desc"], r["qty"], total])
 
 
-def kitsilano(year, month, rows):
+def hillcrest(year, month, rows):
     wb = openpyxl.Workbook()
     ws = wb.active
     ws.title = "銷售"
-    ws.append([f"Kitsilano 分店 銷售紀錄 {year}年{month}月"])
+    ws.append([f"Hillcrest 分店 銷售紀錄 {year}年{month}月"])
     ws.append([])
     ws.append(["日期", "貨品編號", "貨品名稱", "數量", "金額"])
     for i, r in enumerate(rows):
@@ -107,17 +107,17 @@ def kitsilano(year, month, rows):
         ws.append([date_txt, sku, r["desc"], r["qty"], r["amount"]])
         if i % 15 == 14:
             ws.append([])                           # spacer row
-    wb.save(IN / f"Kits Sales {MONTH_FULL[month]} {year}.xlsx")
+    wb.save(IN / f"Hill Sales {MONTH_FULL[month]} {year}.xlsx")
 
 
 def main():
-    prev_burnaby = []
+    prev_eastside = []
     for year, month in MONTHS:
-        richmond(year, month, sales(year, month, random.randint(45, 60)))
+        riverside(year, month, sales(year, month, random.randint(45, 60)))
         b_rows = sales(year, month, random.randint(40, 55))
-        burnaby(year, month, b_rows, overlap=prev_burnaby[-4:] if prev_burnaby else [])
-        prev_burnaby = b_rows
-        kitsilano(year, month, sales(year, month, random.randint(35, 50)))
+        eastside(year, month, b_rows, overlap=prev_eastside[-4:] if prev_eastside else [])
+        prev_eastside = b_rows
+        hillcrest(year, month, sales(year, month, random.randint(35, 50)))
     print(f"Wrote {len(list(IN.iterdir()))} files to {IN}")
 
 
