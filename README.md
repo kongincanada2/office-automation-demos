@@ -39,4 +39,4 @@ Outputs land in each demo's `output/` folder. To run one demo on its own, `cd` i
 - For clients I usually deliver either an Excel-native version (Power Query and formulas, no installs) or a script with one-click run instructions, depending on who will run it.
 - These were built with AI-assisted development tools. I design, test and check every deliverable myself, and the checks above are part of that.
 
-Contact: dre3468h@gmail.com · Portfolio: https://kongincanada2.github.io/office-automation-demos/
+Contact: kongincanada2@gmail.com · Portfolio: https://kongincanada2.github.io/office-automation-demos/
