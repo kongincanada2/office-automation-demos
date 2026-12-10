@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 年假計算器</title><style>
+:root{--ink:#1B2433;--accent:#8A2E24;--gold:#C8A24A;--paper:#F3F1EC;--line:#D6D1C7;--ok:#2E7D4F;--warn:#B7791F;--bad:#B23A2E}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans HK","Noto Sans CJK HK","Microsoft JhengHei","PingFang HK",system-ui,sans-serif;background:var(--paper);color:#222;line-height:1.6}
+header{background:var(--ink);color:#fff;padding:14px 20px}header h1{font-size:18px;margin:0}header p{margin:2px 0 0;font-size:13px;color:#C9CED8}
+main{max-width:920px;margin:0 auto;padding:18px}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:14px}
+h2{font-size:16px;color:var(--ink);margin:0 0 10px}.sec{font-size:12.5px;color:var(--accent);font-weight:700}
+label.q{display:block;font-weight:700;margin:12px 0 6px}.hint{font-size:13px;color:#666}
+.opts{display:grid;gap:6px}.opt{display:flex;gap:10px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;background:#fff}
+.opt input{margin-top:5px}.opt:hover{border-color:var(--ink)}.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+select,input[type=date]{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;width:100%;background:#fff}
+.result{border-radius:10px;padding:16px 18px;color:#fff;background:var(--ink)}.result .big{font-size:34px;font-weight:800}
+.lv-high{background:var(--bad)}.lv-medium{background:var(--warn)}.lv-low{background:var(--ok)}
+ul.steps{margin:6px 0 0;padding-left:22px}ul.steps li{margin:3px 0}
+.learn{background:#FFFBE6;border:1px solid #EAD9A0;border-radius:8px;padding:10px 14px;font-size:14px}
+table.t{border-collapse:collapse;width:100%;font-size:14px}table.t th,table.t td{border:1px solid var(--line);padding:5px 8px;text-align:left}table.t th{background:var(--ink);color:#fff}
+.cta{background:var(--ink);color:#fff;border-radius:10px;padding:16px 20px}.cta b{color:var(--gold)}
+.foot{font-size:12px;color:#666;margin:16px 0 30px}button{font:inherit;border:1px solid var(--ink);background:#fff;padding:7px 14px;border-radius:6px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}.qcard{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.qcard .ex{font-weight:700;font-size:15.5px}.choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.choices button{font-size:13.5px;padding:5px 10px}
+.choices button.right{background:#E8F4EC;border-color:var(--ok)}.choices button.wrong{background:#FBEAE8;border-color:var(--bad)}.fb{margin-top:6px;font-size:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+</style></head><body><header><h1>2027 年假計算器</h1><p>Hong Kong 2027 annual leave calculator｜免費示範 Free demo｜不會傳送任何資料 Nothing you enter leaves this page</p></header><main><div class="card"><div class="sec">第 1 步｜Step 1</div><h2>員工資料　The employee</h2>
+<div class="row2"><div><label class="q">入職日期 Start date</label><input type="date" id="start" value="2023-04-10" onchange="calc()"></div>
+<div><label class="q">連續性合約？ Continuous contract?</label><select id="cont" onchange="calc()"><option value="1">是 Yes</option><option value="0">否 No</option></select></div>
+<div><label class="q">休息日 Rest day</label><select id="rest" onchange="calc()"><option value="0" selected>日 Sun</option><option value="1" >一 Mon</option><option value="2" >二 Tue</option><option value="3" >三 Wed</option><option value="4" >四 Thu</option><option value="5" >五 Fri</option><option value="6" >六 Sat</option></select></div>
+<div><label class="q">第二個休假日（五天工作）Second day off</label><select id="sec" onchange="calc()"><option value="">— 無 None —</option><option value="0" >日 Sun</option><option value="1" >一 Mon</option><option value="2" >二 Tue</option><option value="3" >三 Wed</option><option value="4" >四 Thu</option><option value="5" >五 Fri</option><option value="6" selected>六 Sat</option></select></div></div>
+<div id="ent" class="result" style="margin-top:14px"></div></div>
+<div class="card"><div class="sec">第 2 步｜Step 2</div><h2>請假日數　A period of leave</h2>
+<div class="row2"><div><label class="q">由 From</label><input type="date" id="from" value="2027-03-25" onchange="calc()"></div><div><label class="q">至 To</label><input type="date" id="to" value="2027-04-06" onchange="calc()"></div>
+<div><label class="q">本機構放哪些假期？ Which holidays do you give?</label><select id="hset" onchange="calc()"><option value="gen">全部公眾假期 All general holidays</option><option value="stat">只放法定假日 Statutory holidays only</option></select></div></div>
+<div id="days" class="result" style="margin-top:14px"></div><div id="hl" class="hint" style="margin-top:8px"></div></div>
+<div class="card"><h2>規則　The rules used</h2><div class="learn">法定年假：按連續性合約每受僱滿 12 個月可享，第 1、2 年 7 天，其後每年加 1 天，最多 14 天（勞工處）。2027 年有 17 個公眾假期及 15 個法定假日；耶穌受難節及翌日在 2027 年只是公眾假期。由 2026 年 1 月 18 日起，連續性合約採用「468」規定。
+Statutory annual leave after each 12 months under a continuous contract: 7 days in years 1–2, then one more a year up to 14 (Labour Department). 2027 has 17 general and 15 statutory holidays; Good Friday and the day after are general holidays only in 2027. The "468" continuous-contract rule applies from 18 January 2026.</div></div>
+<div class="cta"><b>完整工具包：香港 2027 年假期及年假追蹤表</b><br>Excel 追蹤表：最多 50 名員工、300 項請假紀錄，自動計算年假結餘、扣除休息日及假期、每月統計，兩種年假計法。Full kit: Excel tracker for up to 50 staff and 300 leave entries, balances, monthly totals, two counting methods. kongincanada2@gmail.com</div><p class="foot">計算方法與工具包 Excel 追蹤表相同。只計日數，不計薪酬；一般參考，並非法律意見，亦非勞工處出版或認可。The calculation matches the kit's Excel tracker. Days only, not pay; general guidance, not legal advice; not published or endorsed by the Labour Department.</p></main><script>const HOL=[["2027-01-01", "一月一日 1 Jan", 1, 1], ["2027-02-06", "農曆年初一 Lunar New Year", 1, 1], ["2027-02-08", "農曆年初三", 1, 1], ["2027-02-09", "農曆年初四", 1, 1], ["2027-03-26", "耶穌受難節 Good Friday", 1, 0], ["2027-03-27", "耶穌受難節翌日", 1, 0], ["2027-03-29", "復活節星期一 Easter Monday", 1, 1], ["2027-04-05", "清明節 Ching Ming", 1, 1], ["2027-05-01", "勞動節 Labour Day", 1, 1], ["2027-05-13", "佛誕 Buddha's Birthday", 1, 1], ["2027-06-09", "端午節 Tuen Ng", 1, 1], ["2027-07-01", "香港特區成立紀念日", 1, 1], ["2027-09-16", "中秋節翌日", 1, 1], ["2027-10-01", "國慶日 National Day", 1, 1], ["2027-10-08", "重陽節 Chung Yeung", 1, 1], ["2027-12-22", "冬至 Winter Solstice", 0, 2], ["2027-12-25", "聖誕節 Christmas Day", 1, 2], ["2027-12-27", "聖誕節後第一個周日", 1, 1]];
+const D=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d))};const fmt=d=>d.toISOString().slice(0,10);
+function calc(){const st=document.getElementById('start').value,cont=+document.getElementById('cont').value,rest=+document.getElementById('rest').value,sv=document.getElementById('sec').value,sec=sv===''?-1:+sv;
+const e=document.getElementById('ent');if(st){const s=D(st);let ann=new Date(Date.UTC(2027,s.getUTCMonth(),s.getUTCDate()));if(ann.getUTCMonth()!==s.getUTCMonth())ann=new Date(Date.UTC(2027,2,1));
+let yrs=2027-s.getUTCFullYear();if(yrs<0)yrs=0;const ent=!cont||yrs<1?0:(yrs<=2?7:Math.min(14,yrs+5));
+e.innerHTML=`<div>2027 週年日 Anniversary：${fmt(ann)}｜屆時服務年數 Years completed：${yrs}</div><div class="big">${ent} 天 days</div><div>法定年假（不含合約額外年假）Statutory annual leave (before any extra contract days)</div>`}
+const f=document.getElementById('from').value,t=document.getElementById('to').value,set=document.getElementById('hset').value,out=document.getElementById('days'),hl=document.getElementById('hl');
+if(!f||!t||D(t)<D(f)){out.innerHTML='請輸入有效日期 Enter valid dates';hl.textContent='';return}
+const off=new Set(HOL.filter(h=>set==='gen'?h[2]===1:(h[3]===1||h[1].startsWith('聖誕節 Christmas'))).map(h=>h[0]));let cal=0,work=0,rd=0,hs=[];
+for(let d=D(f);d<=D(t);d=new Date(d.getTime()+864e5)){cal++;const w=d.getUTCDay(),k=fmt(d);if(w===rest){rd++;continue}if(w===sec)continue;if(off.has(k)){hs.push(k);continue}work++}
+out.innerHTML=`<div>曆日 Calendar days：${cal}｜休息日 Rest days：${rd}</div><div class="big">${work} 個工作日 working days</div><div>按「工作日」計法要扣的年假 Annual leave used under the working-days method</div>`;
+hl.textContent=hs.length?('期內放假的假期 Holidays in the period：'+hs.map(k=>HOL.find(h=>h[0]===k)[1]+' '+k.slice(5)).join('、')):'期內沒有本機構放假的假期 No holidays you give in this period'}calc();</script></body></html>

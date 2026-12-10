@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 工具風險快速評估</title><style>
+:root{--ink:#1B2433;--accent:#8A2E24;--gold:#C8A24A;--paper:#F3F1EC;--line:#D6D1C7;--ok:#2E7D4F;--warn:#B7791F;--bad:#B23A2E}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans HK","Noto Sans CJK HK","Microsoft JhengHei","PingFang HK",system-ui,sans-serif;background:var(--paper);color:#222;line-height:1.6}
+header{background:var(--ink);color:#fff;padding:14px 20px}header h1{font-size:18px;margin:0}header p{margin:2px 0 0;font-size:13px;color:#C9CED8}
+main{max-width:920px;margin:0 auto;padding:18px}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:14px}
+h2{font-size:16px;color:var(--ink);margin:0 0 10px}.sec{font-size:12.5px;color:var(--accent);font-weight:700}
+label.q{display:block;font-weight:700;margin:12px 0 6px}.hint{font-size:13px;color:#666}
+.opts{display:grid;gap:6px}.opt{display:flex;gap:10px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;background:#fff}
+.opt input{margin-top:5px}.opt:hover{border-color:var(--ink)}.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+select,input[type=date]{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;width:100%;background:#fff}
+.result{border-radius:10px;padding:16px 18px;color:#fff;background:var(--ink)}.result .big{font-size:34px;font-weight:800}
+.lv-high{background:var(--bad)}.lv-medium{background:var(--warn)}.lv-low{background:var(--ok)}
+ul.steps{margin:6px 0 0;padding-left:22px}ul.steps li{margin:3px 0}
+.learn{background:#FFFBE6;border:1px solid #EAD9A0;border-radius:8px;padding:10px 14px;font-size:14px}
+table.t{border-collapse:collapse;width:100%;font-size:14px}table.t th,table.t td{border:1px solid var(--line);padding:5px 8px;text-align:left}table.t th{background:var(--ink);color:#fff}
+.cta{background:var(--ink);color:#fff;border-radius:10px;padding:16px 20px}.cta b{color:var(--gold)}
+.foot{font-size:12px;color:#666;margin:16px 0 30px}button{font:inherit;border:1px solid var(--ink);background:#fff;padding:7px 14px;border-radius:6px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}.qcard{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.qcard .ex{font-weight:700;font-size:15.5px}.choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.choices button{font-size:13.5px;padding:5px 10px}
+.choices button.right{background:#E8F4EC;border-color:var(--ok)}.choices button.wrong{background:#FBEAE8;border-color:var(--bad)}.fb{margin-top:6px;font-size:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+</style></head><body><header><h1>AI 工具風險快速評估</h1><p>AI tool quick risk screen｜免費示範 Free demo｜不會傳送任何資料 Nothing you enter leaves this page</p></header><main><div class="card"><div class="sec">第 1 步｜Step 1</div><h2>這個 AI 工具會怎樣用？ How will the tool be used?</h2>
+<label class="q">收集資料時的用途涵蓋這個 AI 用途？ Is this use covered by the purpose the data was collected for?</label><div class="opts"><label class="opt"><input type="radio" name="u" value="1" checked onchange="calc()"><span>是 Yes</span></label><label class="opt"><input type="radio" name="u" value="0"  onchange="calc()"><span>否 No</span></label></div>
+<label class="q">資料數量及敏感度 Volume and sensitivity</label><div class="opts"><label class="opt"><input type="radio" name="a" value="1"  onchange="calc()"><span>1｜少量、不敏感 Little, not sensitive</span></label><label class="opt"><input type="radio" name="a" value="2" checked onchange="calc()"><span>2｜中等 Moderate</span></label><label class="opt"><input type="radio" name="a" value="3"  onchange="calc()"><span>3｜大量或敏感 Large or sensitive</span></label></div>
+<label class="q">資料質素風險 Data quality risk</label><div class="opts"><label class="opt"><input type="radio" name="b" value="1"  onchange="calc()"><span>1｜準確完整 Accurate and complete</span></label><label class="opt"><input type="radio" name="b" value="2" checked onchange="calc()"><span>2｜部分缺漏 Some gaps</span></label><label class="opt"><input type="radio" name="b" value="3"  onchange="calc()"><span>3｜有缺漏或偏差 Gaps or bias</span></label></div>
+<label class="q">保安風險 Security risk</label><div class="opts"><label class="opt"><input type="radio" name="c" value="1"  onchange="calc()"><span>1｜低 Low</span></label><label class="opt"><input type="radio" name="c" value="2" checked onchange="calc()"><span>2｜中 Medium</span></label><label class="opt"><input type="radio" name="c" value="3"  onchange="calc()"><span>3｜高 High</span></label></div>
+<label class="q">私隱風險的可能性 Likelihood of a privacy risk</label><div class="opts"><label class="opt"><input type="radio" name="d" value="1"  onchange="calc()"><span>1｜低 Low</span></label><label class="opt"><input type="radio" name="d" value="2" checked onchange="calc()"><span>2｜中 Medium</span></label><label class="opt"><input type="radio" name="d" value="3"  onchange="calc()"><span>3｜高 High</span></label></div>
+<label class="q">傷害的嚴重程度 Severity of harm</label><div class="opts"><label class="opt"><input type="radio" name="e" value="1"  onchange="calc()"><span>1｜低 Low</span></label><label class="opt"><input type="radio" name="e" value="2" checked onchange="calc()"><span>2｜中 Medium</span></label><label class="opt"><input type="radio" name="e" value="3"  onchange="calc()"><span>3｜高 High</span></label></div>
+<label class="q">對個人有重大影響？（例如招聘、服務資格、信貸）Significant effect on people? (e.g. hiring, eligibility, credit)</label><div class="opts"><label class="opt"><input type="radio" name="f" value="0" checked onchange="calc()"><span>否 No</span></label><label class="opt"><input type="radio" name="f" value="1"  onchange="calc()"><span>是 Yes（+3）</span></label></div></div>
+<div class="card"><div class="sec">第 2 步｜Step 2</div><h2>結果　Result</h2><div id="res" class="result"></div></div>
+<div class="card"><div class="sec">第 3 步｜Step 3</div><h2>先問供應商這 5 條 Ask the supplier these 5 first</h2><table class="t"><tr><th>範疇 Area</th><th>問題 Question</th></tr>
+<tr><td>資料用途 Data use</td><td>我們輸入或上載的資料會否用作訓練模型？可否關閉？預設是甚麼？ Will our data be used to train models? Can it be switched off? What is the default?</td></tr><tr><td>存放地點 Location</td><td>資料存放及處理的地點是哪裏？會否傳送到香港以外？ Where is the data stored and processed? Will it leave Hong Kong?</td></tr><tr><td>保留及刪除 Retention</td><td>對話紀錄及上載檔案保留多久？我們可否自行刪除？ How long are chats and files kept? Can we delete them?</td></tr><tr><td>事故 Incidents</td><td>涉及我們資料的保安事故，多久內通知我們？ How soon will you tell us about an incident affecting our data?</td></tr><tr><td>合約 Contract</td><td>可否簽訂資料處理協議？ Will you sign a data processing agreement?</td></tr></table><p class="hint">完整問卷有 16 條。The full questionnaire has 16.</p>
+<div class="learn"><b>依據 Basis</b>：風險因素按私隱專員公署《人工智能（AI）：個人資料保障模範框架》（2024 年 6 月）第二部分整理：與風險相稱的人為監督，由「人在決策環中」到「人在決策環外」。計分方法由工具包設定。Risk factors follow Part II of the PCPD Model Framework (June 2024): human oversight proportionate to risk. The scoring method is the kit's own.</div></div>
+<div class="cta"><b>完整工具包：AI 工具採購審查清單（香港版）</b><br>8 部分審查清單（中英文）、16 條供應商問卷、審查工作簿（風險計分、供應商比較、合約條款、上線後檢討）。Full kit: 8-part checklist, 16-question supplier questionnaire and a review workbook. kongincanada2@gmail.com</div><p class="foot">計分方法與工具包《審查工作簿》相同。只供一般參考，並非法律意見，亦非私隱專員公署出版或認可。The scoring matches the kit's Review Workbook. General guidance, not legal advice; not published or endorsed by the PCPD.</p></main><script>function v(n){return +document.querySelector(`input[name=${n}]:checked`).value}
+function calc(){const s=v('a')+v('b')+v('c')+v('d')+v('e')+(v('f')?3:0);let lv,cls,ov;
+if(s>=11){lv='高 High';cls='lv-high'}else if(s>=8){lv='中 Medium';cls='lv-medium'}else{lv='低 Low';cls='lv-low'}
+if(!v('u'))ov='先解決用途問題（可能要重新告知或取得同意）Resolve allowable use first (may need fresh notice or consent)';
+else if(lv==='高 High'||v('f'))ov='人在決策環中：每個輸出由人審閱及決定 Human in the loop: a person reviews every output and decides';
+else if(lv==='中 Medium')ov='人員監察並可介入 Human monitors and can intervene';else ov='人在決策環外，定期檢討 Human out of the loop, reviewed regularly';
+const r=document.getElementById('res');r.className='result '+cls;r.innerHTML=`<div>分數 Score</div><div class="big">${s}｜${lv}</div><div>建議監督程度 Suggested oversight：${ov}</div>`}calc();</script></body></html>

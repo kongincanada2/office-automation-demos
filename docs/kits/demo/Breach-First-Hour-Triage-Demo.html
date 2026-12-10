@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>資料外洩：第一小時快速評估</title><style>
+:root{--ink:#1B2433;--accent:#8A2E24;--gold:#C8A24A;--paper:#F3F1EC;--line:#D6D1C7;--ok:#2E7D4F;--warn:#B7791F;--bad:#B23A2E}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans HK","Noto Sans CJK HK","Microsoft JhengHei","PingFang HK",system-ui,sans-serif;background:var(--paper);color:#222;line-height:1.6}
+header{background:var(--ink);color:#fff;padding:14px 20px}header h1{font-size:18px;margin:0}header p{margin:2px 0 0;font-size:13px;color:#C9CED8}
+main{max-width:920px;margin:0 auto;padding:18px}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:14px}
+h2{font-size:16px;color:var(--ink);margin:0 0 10px}.sec{font-size:12.5px;color:var(--accent);font-weight:700}
+label.q{display:block;font-weight:700;margin:12px 0 6px}.hint{font-size:13px;color:#666}
+.opts{display:grid;gap:6px}.opt{display:flex;gap:10px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;background:#fff}
+.opt input{margin-top:5px}.opt:hover{border-color:var(--ink)}.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+select,input[type=date]{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;width:100%;background:#fff}
+.result{border-radius:10px;padding:16px 18px;color:#fff;background:var(--ink)}.result .big{font-size:34px;font-weight:800}
+.lv-high{background:var(--bad)}.lv-medium{background:var(--warn)}.lv-low{background:var(--ok)}
+ul.steps{margin:6px 0 0;padding-left:22px}ul.steps li{margin:3px 0}
+.learn{background:#FFFBE6;border:1px solid #EAD9A0;border-radius:8px;padding:10px 14px;font-size:14px}
+table.t{border-collapse:collapse;width:100%;font-size:14px}table.t th,table.t td{border:1px solid var(--line);padding:5px 8px;text-align:left}table.t th{background:var(--ink);color:#fff}
+.cta{background:var(--ink);color:#fff;border-radius:10px;padding:16px 20px}.cta b{color:var(--gold)}
+.foot{font-size:12px;color:#666;margin:16px 0 30px}button{font:inherit;border:1px solid var(--ink);background:#fff;padding:7px 14px;border-radius:6px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}.qcard{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.qcard .ex{font-weight:700;font-size:15.5px}.choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.choices button{font-size:13.5px;padding:5px 10px}
+.choices button.right{background:#E8F4EC;border-color:var(--ok)}.choices button.wrong{background:#FBEAE8;border-color:var(--bad)}.fb{margin-top:6px;font-size:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+</style></head><body><header><h1>資料外洩：第一小時快速評估</h1><p>Data breach first-hour triage｜免費示範 Free demo｜不會傳送任何資料 Nothing you enter leaves this page</p></header><main><div class="card"><div class="sec">第 1 步｜Step 1</div><h2>描述事故　Describe the incident</h2>
+<label class="q">資料敏感度 Sensitivity</label><div class="opts"><label class="opt"><input type="radio" name="s" value="1"  onchange="calc()"><span>1｜姓名、公司聯絡資料 Names, work contact details</span></label><label class="opt"><input type="radio" name="s" value="2" checked onchange="calc()"><span>2｜個人電話、地址、出生日期、購買紀錄 Personal phone, address, date of birth, purchase history</span></label><label class="opt"><input type="radio" name="s" value="3"  onchange="calc()"><span>3｜身份證號碼或副本、銀行或信用卡資料、健康資料、密碼、兒童資料 ID numbers, bank or card data, health data, passwords, children's data</span></label></div>
+<label class="q">涉及人數 Number of people</label><div class="opts"><label class="opt"><input type="radio" name="v" value="1" checked onchange="calc()"><span>1｜少於 50 人 Under 50</span></label><label class="opt"><input type="radio" name="v" value="2"  onchange="calc()"><span>2｜50 至 999 人 50 to 999</span></label><label class="opt"><input type="radio" name="v" value="3"  onchange="calc()"><span>3｜1,000 人或以上 1,000 or more</span></label></div>
+<label class="q">外洩對象 Who received it</label><div class="opts"><label class="opt"><input type="radio" name="r" value="1" checked onchange="calc()"><span>1｜已知、可信並已確認刪除 Known, trusted, deletion confirmed</span></label><label class="opt"><input type="radio" name="r" value="2"  onchange="calc()"><span>2｜不明或未能確認 Unknown or unconfirmed</span></label><label class="opt"><input type="radio" name="r" value="3"  onchange="calc()"><span>3｜惡意人士（入侵、勒索、盜竊）Malicious: hacking, extortion, theft</span></label></div>
+<div class="row2"><div><label class="q">資料已加密？ Encrypted?</label><div class="opts"><label class="opt"><input type="radio" name="e" value="1" checked onchange="calc()"><span>是 Yes</span></label><label class="opt"><input type="radio" name="e" value="0"  onchange="calc()"><span>否 No（+2）</span></label></div></div>
+<div><label class="q">已完全控制？ Fully contained?</label><div class="opts"><label class="opt"><input type="radio" name="c" value="1" checked onchange="calc()"><span>是 Yes</span></label><label class="opt"><input type="radio" name="c" value="0"  onchange="calc()"><span>否 No（+1）</span></label></div></div></div></div>
+<div class="card"><div class="sec">第 2 步｜Step 2</div><h2>傷害風險　Risk of harm</h2><div id="res" class="result"></div>
+<p class="hint">分數只作輔助，最終由決策人判斷並記錄理由。The score is an aid; the decision-maker decides and records the reasons.</p></div>
+<div class="card"><div class="sec">第 3 步｜Step 3</div><h2>第一小時要做的事　The first hour</h2><ul class="steps">
+<li>通知事故統籌（或後備人選）Tell the incident lead (or deputy)</li><li>開立事故紀錄，記下發現時間 Open an incident record with the time of discovery</li>
+<li>停止外洩：撤回電郵、改密碼、隔離裝置、暫停帳戶 Stop the leak: recall email, change passwords, isolate devices, suspend accounts</li>
+<li>保存證據，不清除或重裝受影響裝置 Keep evidence; do not wipe or reinstall affected devices</li><li>初步了解涉及的資料類別及人數 Get a first view of the kinds of data and number of people</li>
+<li>如涉及罪行或財務損失，通知警方或銀行 If crime or financial loss is involved, tell the police or the bank</li><li>通知決策人，訂下下一次匯報時間 Tell the decision-maker and set the next update time</li></ul>
+<div class="learn" style="margin-top:12px"><b>為何重要 Why it matters</b>：私隱專員公署的指引建議，有真實傷害風險時，應在切實可行範圍內盡快通報公署及受影響人士；即使內部調查仍在進行，亦應考慮先行通報。現時通報屬自願，政府已於 2026 年 11 月 30 日公布擬立法強制通報。
+The PCPD's guidance recommends notifying it and the people affected as soon as practicable where there is a real risk of harm, even while the investigation continues. Notification is voluntary today; on 30 Nov 2026 the Government announced plans to make it mandatory.</div></div>
+<div class="cta"><b>完整工具包：資料外洩應變工具包（香港版）</b><br>應變計劃（中英文）、外洩事故登記冊（Excel，自動計分及通報追蹤）、7 份通報範本、45 分鐘桌面演練簡報。Full kit: response plan, breach register, 7 notification templates and a 45-minute tabletop drill. kongincanada2@gmail.com</div><p class="foot">計分方法與工具包《外洩事故登記冊》相同，屬工具包自設的輔助方法；只供一般參考，並非法律意見，亦非私隱專員公署出版或認可。The scoring matches the kit's Breach Register and is the kit's own aid; general guidance, not legal advice; not published or endorsed by the PCPD.</p></main><script>function v(n){return +document.querySelector(`input[name=${n}]:checked`).value}
+function calc(){const s=v('s')+v('v')+v('r')+(v('e')?0:2)+(v('c')?0:1);let lv,cls,adv;
+if(s>=9){lv='高 High';cls='lv-high';adv='應通報公署及當事人 Notify the PCPD and the people affected'}else if(s>=6){lv='中 Medium';cls='lv-medium';adv='考慮通報；不通報須記錄理由 Consider notifying; record reasons if not'}else{lv='低 Low';cls='lv-low';adv='記錄即可；如當事人可自保，仍可通知 Record it; still tell people if they can protect themselves'}
+const r=document.getElementById('res');r.className='result '+cls;r.innerHTML=`<div>分數 Score</div><div class="big">${s}｜${lv}</div><div>${adv}</div>`}calc();</script></body></html>
