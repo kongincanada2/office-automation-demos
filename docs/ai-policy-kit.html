@@ -88,6 +88,11 @@ table.hol td:nth-child(2){min-width:7.5em}table.hol td:nth-child(5){min-width:9e
 table.hol th,table.hol td{border-bottom:1px solid var(--hair);padding:9px 6px;text-align:left;vertical-align:top}
 table.hol th{color:var(--ink);font-size:12px;letter-spacing:.08em}table.hol td.d{white-space:nowrap;font-weight:600;color:var(--ink)}
 .free li{margin:6px 0}
+.promo{border:1px solid var(--ink);background:var(--mark);color:var(--ink);padding:10px 14px;margin:0 0 24px;font-size:15px;line-height:1.5}
+.promo b{letter-spacing:.04em}
+.trust{font-size:14px;color:var(--muted);margin:8px 0 0}
+.guide ol.inc li,.guide ul.inc li{margin:6px 0}.guide sup{font-size:11px;color:var(--muted)}
+.src{font-size:14px;color:var(--muted)}.src li{margin:3px 0}
 @media(max-width:640px){.vid{grid-template-columns:1fr}.vid video{max-width:100%}}
 </style>
 <!-- /kits:css -->
@@ -125,6 +130,9 @@ table.hol th{color:var(--ink);font-size:12px;letter-spacing:.08em}table.hol td.d
 <!-- kits:media -->
 <h2>See it in a minute</h2><div class="vid"><video controls preload="none" playsinline poster="kits/media/AI-Use-Policy-Kit-Intro-Video.jpg"><source src="kits/media/AI-Use-Policy-Kit-Intro-Video.mp4" type="video/mp4"></video><div><p style="margin:0 0 8px">One-minute intro video with Chinese and English captions (AI voice). <a href="kits/media/AI-Use-Policy-Kit-Intro-Video-Mandarin.mp4">Mandarin voice version</a>.</p><p style="margin:0"><a class="btn mono" href="kits/demo/AI-Policy-Self-Check-Demo.html">Try: 10-question interactive self-check</a></p><p class="note" style="margin-top:8px">The demo runs in your browser and sends nothing.</p></div></div>
 <!-- /kits:media -->
+<!-- kits:promo -->
+<div class="promo mono" id="promo" data-until="2027-01-01T08:00:00Z">Launch offer: enter <b>LAUNCH20</b> at checkout for 20% off every kit, until 31 December 2026.</div><script>(function(){var e=document.getElementById("promo");if(e&&Date.now()>Date.parse(e.dataset.until))e.remove();})();</script>
+<!-- /kits:promo -->
 <h2>Price</h2>
 <div class="buy">
 <div class="box">
@@ -143,7 +151,7 @@ table.hol th{color:var(--ink);font-size:12px;letter-spacing:.08em}table.hol td.d
 <p style="margin-top:18px">Not sure yet? Start with the free <a href="ai-policy-self-check.pdf">10-minute AI policy self-check (PDF)</a> to see where your gaps are.</p>
 
 <!-- kits:extra -->
-<p>With the data breach, AI procurement and data access kits: the <a href="privacy-bundle.html">Hong Kong Privacy Compliance Bundle</a>, US$99.</p><p class="note" style="margin-top:6px">Checkout in US dollars; the HK dollar figure is for reference. More free self-checks and demos: <a href="free.html">free resources</a> · <a href="kits.html">all toolkits</a>.</p>
+<p class="trust">Pay via Gumroad, instant download · refunds on request within 30 days of purchase · Need a quotation or invoice? <a href="mailto:kongincanada2@gmail.com?subject=Quotation%20/%20invoice%20request">Email me</a></p><p>Guide: <a href="staff-ai-policy-guide.html">Staff use of generative AI: what a company policy should cover</a></p><p>With the data breach, AI procurement and data access kits: the <a href="privacy-bundle.html">Hong Kong Privacy Compliance Bundle</a>, US$99.</p><p class="note" style="margin-top:6px">Checkout in US dollars; the HK dollar figure is for reference. More free self-checks and demos: <a href="free.html">free resources</a> · <a href="kits.html">all toolkits</a>.</p>
 <!-- /kits:extra -->
 <h2>Questions</h2>
 <details><summary>Who is it for?</summary><p>Companies and organisations of 10 to 100 people, without in-house legal or security staff, whose staff have started using AI tools.</p></details>

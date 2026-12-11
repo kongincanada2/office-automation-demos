@@ -88,6 +88,11 @@ table.hol td:nth-child(2){min-width:7.5em}table.hol td:nth-child(5){min-width:9e
 table.hol th,table.hol td{border-bottom:1px solid var(--hair);padding:9px 6px;text-align:left;vertical-align:top}
 table.hol th{color:var(--ink);font-size:12px;letter-spacing:.08em}table.hol td.d{white-space:nowrap;font-weight:600;color:var(--ink)}
 .free li{margin:6px 0}
+.promo{border:1px solid var(--ink);background:var(--mark);color:var(--ink);padding:10px 14px;margin:0 0 24px;font-size:15px;line-height:1.5}
+.promo b{letter-spacing:.04em}
+.trust{font-size:14px;color:var(--muted);margin:8px 0 0}
+.guide ol.inc li,.guide ul.inc li{margin:6px 0}.guide sup{font-size:11px;color:var(--muted)}
+.src{font-size:14px;color:var(--muted)}.src li{margin:3px 0}
 @media(max-width:640px){.vid{grid-template-columns:1fr}.vid video{max-width:100%}}
 </style>
 <!-- /kits:css -->
@@ -125,6 +130,9 @@ table.hol th{color:var(--ink);font-size:12px;letter-spacing:.08em}table.hol td.d
 <!-- kits:media -->
 <h2>一分鐘看懂</h2><div class="vid"><video controls preload="none" playsinline poster="kits/media/AI-Use-Policy-Kit-Intro-Video-Mandarin.jpg"><source src="kits/media/AI-Use-Policy-Kit-Intro-Video-Mandarin.mp4" type="video/mp4"></video><div><p style="margin:0 0 8px">一分鐘介紹影片：普通話旁白，中英字幕（AI 語音）。<a href="kits/media/AI-Use-Policy-Kit-Intro-Video.mp4">英語旁白版本</a>。</p><p style="margin:0"><a class="btn mono" href="kits/demo/AI-Policy-Self-Check-Demo.html">試用：10 題互動自我檢查</a></p><p class="note" style="margin-top:8px">示範只在你的瀏覽器內計算，不會傳送任何資料。</p></div></div>
 <!-- /kits:media -->
+<!-- kits:promo -->
+<div class="promo mono" id="promo" data-until="2027-01-01T08:00:00Z">推出優惠：結帳時輸入 <b>LAUNCH20</b>，全部工具包減 20%，至 2026 年 12 月 31 日。</div><script>(function(){var e=document.getElementById("promo");if(e&&Date.now()>Date.parse(e.dataset.until))e.remove();})();</script>
+<!-- /kits:promo -->
 <h2>價錢</h2>
 <div class="buy">
 <div class="box">
@@ -143,7 +151,7 @@ table.hol th{color:var(--ink);font-size:12px;letter-spacing:.08em}table.hol td.d
 <p style="margin-top:18px">未決定？先下載免費的 <a href="ai-policy-self-check.pdf">10 分鐘 AI 政策自我檢查（PDF）</a>，看看貴公司有哪些缺口。</p>
 
 <!-- kits:extra -->
-<p>連同資料外洩應變、AI 工具採購審查及查閱資料要求工具包：<a href="privacy-bundle-zh.html">香港私隱合規套裝</a> US$99（約 HK$770）。</p><p class="note" style="margin-top:6px">以美元結帳；港幣為參考價（以 US$1 ≈ HK$7.8 計）。更多免費自我檢查及示範：<a href="free-zh.html">免費資料</a> · <a href="kits-zh.html">所有工具包</a>。</p>
+<p class="trust">經 Gumroad 付款，即時下載 · 購買後 30 日內可要求退款 · 需要報價單或發票？<a href="mailto:kongincanada2@gmail.com?subject=%E5%A0%B1%E5%83%B9%E5%96%AE%EF%BC%8F%E7%99%BC%E7%A5%A8%E6%9F%A5%E8%A9%A2">電郵我</a></p><p>指南：<a href="staff-ai-policy-guide-zh.html">員工用生成式 AI：公司政策要寫甚麼</a></p><p>連同資料外洩應變、AI 工具採購審查及查閱資料要求工具包：<a href="privacy-bundle-zh.html">香港私隱合規套裝</a> US$99（約 HK$770）。</p><p class="note" style="margin-top:6px">以美元結帳；港幣為參考價（以 US$1 ≈ HK$7.8 計）。更多免費自我檢查及示範：<a href="free-zh.html">免費資料</a> · <a href="kits-zh.html">所有工具包</a>。</p>
 <!-- /kits:extra -->
 <h2>常見問題</h2>
 <details><summary>適合哪類公司？</summary><p>10 至 100 人、沒有專職法務或資訊保安人員，而員工已開始用 AI 工具的公司及機構。</p></details>
